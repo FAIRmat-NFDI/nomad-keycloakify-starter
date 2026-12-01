@@ -195,8 +195,7 @@
     text-align: left;
 }
 
-:root .login-pf-page h2,
-:root #kc-social-providers h2 {
+:root .login-pf-page h2 {
     font-family: var(--nomad-font);
     font-size: 18px;
     font-weight: 700;
@@ -213,7 +212,6 @@
     :root .login-pf-page .card-pf {
         margin: 0 16px 32px;
         padding: 16px 20px 24px;
-        border: 1px solid var(--nomad-divider);
         box-shadow: none;
     }
 }
@@ -394,9 +392,6 @@
     color: var(--nomad-on-primary);
     background-color: var(--nomad-primary-dark);
 }
-:root .pf-c-button.pf-m-primary::after {
-    border: none;
-}
 :root .pf-c-button.pf-m-primary:disabled,
 :root .pf-c-button.pf-m-primary.pf-m-disabled {
     opacity: 0.5;
@@ -417,8 +412,12 @@
     background-color: var(--nomad-primary-hover);
     border-color: var(--nomad-primary);
 }
+
+/* PatternFly draws button borders with ::after; we use real borders */
+:root .pf-c-button.pf-m-primary::after,
 :root .pf-c-button.kcButtonDefaultClass::after,
-:root .pf-c-button.pf-m-secondary::after {
+:root .pf-c-button.pf-m-secondary::after,
+:root #kc-social-providers .pf-c-button.pf-m-control::after {
     border: none;
 }
 
@@ -430,6 +429,15 @@
 
 :root #kc-form-buttons {
     margin-top: 24px;
+}
+:root #kc-form-buttons,
+:root #kc-form-buttons > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+:root #kc-form-buttons > div {
+    width: 100%;
 }
 
 /* identity providers (e.g. ORCID): outlined buttons */
@@ -462,9 +470,6 @@
     border: 1px solid var(--nomad-input-border);
     border-radius: var(--nomad-radius);
 }
-:root #kc-social-providers .pf-c-button.pf-m-control::after {
-    border: none;
-}
 :root #kc-social-providers .pf-c-button:hover {
     background-color: var(--nomad-hover);
     border-color: var(--nomad-text);
@@ -472,6 +477,31 @@
 :root .kc-social-gray,
 :root .kc-social-provider-name {
     color: var(--nomad-text);
+}
+
+/* provider icons, left of the name (the button's flex gap spaces them);
+   Keycloak's own <i> icon is hidden so only one shows */
+:root #social-orcid::before,
+:root #social-helmholtz-aai::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+:root #social-orcid > i,
+:root #social-helmholtz-aai > i {
+    display: none;
+}
+/* ORCID: official iD icon (orcid.org/assets/vectors/orcid.logo.icon.svg) */
+:root #social-orcid::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='36' fill='%23A6CE39'/%3E%3Cg fill='%23fff' transform='translate(18.87 12.91)'%3E%3Cpath d='M5.04 39.13H.7V9.14h4.34z'/%3E%3Cpath d='M11.41 9.14h11.73c11.17 0 16.07 7.93 16.07 15.01 0 7.7-6.06 15-16.01 15H11.41zm4.34 26.12h6.91c9.84 0 12.1-7.42 12.1-11.11 0-6.02-3.87-11.11-12.33-11.11h-6.68z'/%3E%3Ccircle cx='2.87' cy='2.9' r='2.85'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* Helmholtz AAI: Material "account_balance" icon, follows the text colour */
+:root #social-helmholtz-aai::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z'/%3E%3C/svg%3E");
+    background: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
 }
 
 /* ------------------------------------------------------------------ */
