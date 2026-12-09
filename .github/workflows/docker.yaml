@@ -36,13 +36,16 @@ jobs:
 
             - uses: docker/metadata-action@v6
               id: meta
+              env:
+                  # PRs: tag the PR's head commit, not GitHub's temporary merge commit
+                  DOCKER_METADATA_PR_HEAD_SHA: true
               with:
                   images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
                   tags: |
                       type=ref,event=branch
                       type=ref,event=pr
                       type=semver,pattern={{version}}
-                      type=sha,enable=${{ github.event_name != 'pull_request' }}
+                      type=sha
 
             - uses: docker/build-push-action@v7
               with:

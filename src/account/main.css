@@ -100,7 +100,8 @@
 
     /* Titillium Web has a small x-height, so PatternFly's 12px / 14px steps
        read about 1px smaller than in Red Hat Text. Raise the small steps so
-       nothing drops below 13px; body text stays at 16px as on nomad-lab.eu. */
+       nothing drops below 13px; body text stays at 16px as on nomad-lab.eu.
+       Same steps as src/login/main.css. */
     --pf-v5-global--FontSize--xs: 13px;
     --pf-v5-global--FontSize--sm: 15px;
     --pf-v5-global--FontSize--md: 16px;

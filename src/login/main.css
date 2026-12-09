@@ -1,4 +1,4 @@
-@import url(./assets/fonts/titilliumweb/main.css);
+@import url("https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400&display=swap");
 
 /*
  * NOMAD style for the Keycloak login pages (Keycloak's PatternFly 4 + 3 CSS).
@@ -24,6 +24,7 @@
     --nomad-primary: #2a4cdf;
     --nomad-primary-dark: #192e86;
     --nomad-on-primary: #ffffff;
+    --nomad-primary-selected: rgba(42, 76, 223, 0.08);
     --nomad-primary-hover: rgba(42, 76, 223, 0.04);
     --nomad-primary-outline: rgba(42, 76, 223, 0.5);
 
@@ -32,6 +33,7 @@
     --nomad-highlight: #efeff7;
     --nomad-text: #1d1d1d;
     --nomad-text-secondary: #666666;
+    --nomad-heading: #424242;
     --nomad-divider: rgba(0, 0, 0, 0.12);
     --nomad-input-border: rgba(0, 0, 0, 0.23);
     --nomad-hover: rgba(0, 0, 0, 0.04);
@@ -45,6 +47,8 @@
     --nomad-warning-bg: #fffbeb;
     --nomad-shadow-1: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14),
         0 1px 3px 0 rgba(0, 0, 0, 0.12);
+    --nomad-shadow-menu: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14),
+        0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 :root.nomad-dark {
@@ -53,6 +57,7 @@
     --nomad-primary: #8b8cec;
     --nomad-primary-dark: #6162a5;
     --nomad-on-primary: #121212;
+    --nomad-primary-selected: rgba(139, 140, 236, 0.16);
     --nomad-primary-hover: rgba(139, 140, 236, 0.08);
     --nomad-primary-outline: rgba(139, 140, 236, 0.5);
 
@@ -61,6 +66,7 @@
     --nomad-highlight: #25262d;
     --nomad-text: rgba(255, 255, 255, 0.85);
     --nomad-text-secondary: rgba(255, 255, 255, 0.7);
+    --nomad-heading: #bdbdbd;
     --nomad-divider: rgba(255, 255, 255, 0.12);
     --nomad-input-border: rgba(255, 255, 255, 0.23);
     --nomad-hover: rgba(255, 255, 255, 0.08);
@@ -82,6 +88,17 @@
 :root body {
     --pf-global--FontFamily--sans-serif: var(--nomad-font);
     --pf-global--FontFamily--heading--sans-serif: var(--nomad-font);
+
+    /* PatternFly 3 sets html { font-size: 10px }, which shrinks PatternFly 4's
+       rem-based sizes (1rem = 10px). Use the same px steps as the account
+       console instead; nothing below 13px. */
+    --pf-global--FontSize--xs: 13px;
+    --pf-global--FontSize--sm: 15px;
+    --pf-global--FontSize--md: 16px;
+    --pf-global--FontSize--lg: 18px;
+    --pf-global--FontSize--xl: 20px;
+    --pf-global--FontSize--2xl: 24px;
+
     --pf-global--primary-color--100: var(--nomad-primary);
     --pf-global--primary-color--200: var(--nomad-primary-dark);
     --pf-global--link--Color: var(--nomad-primary);
@@ -110,6 +127,9 @@
 :root .login-pf body {
     min-height: 100vh;
     font-family: var(--nomad-font);
+    /* body text 16px as on nomad-lab.eu (PatternFly 3 sets 12px) */
+    font-size: 16px;
+    line-height: 1.5;
     color: var(--nomad-text);
     background: var(--nomad-bg);
     -webkit-font-smoothing: antialiased;
@@ -195,12 +215,13 @@
     text-align: left;
 }
 
+/* section header, as in the account console: 18px, 600, grey.800 */
 :root .login-pf-page h2 {
     font-family: var(--nomad-font);
     font-size: 18px;
-    font-weight: 700;
-    line-height: 1.4em;
-    color: var(--nomad-text);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--nomad-heading);
 }
 
 :root .login-pf-page hr {
@@ -229,6 +250,7 @@
     font-family: var(--nomad-font);
     font-size: 16px;
     font-weight: 400;
+    line-height: 1.45;
     color: var(--nomad-text-secondary);
 }
 :root .login-pf-page .pf-c-form__label {
@@ -280,6 +302,15 @@
     box-shadow: none;
     background-image: none;
 }
+:root .pf-c-form-control:disabled,
+:root .pf-c-form-control[readonly] {
+    color: var(--nomad-text-secondary);
+    background-color: var(--nomad-highlight);
+}
+:root .pf-c-form-control:disabled:hover,
+:root .pf-c-form-control[readonly]:hover {
+    border-color: var(--nomad-input-border);
+}
 :root .pf-c-form-control::placeholder {
     font-style: italic;
     color: var(--nomad-text-secondary);
@@ -317,7 +348,12 @@
     border-color: var(--nomad-error);
 }
 
-:root .pf-c-form__helper-text,
+/* hints under a field are grey; only error messages are red */
+:root .pf-c-form__helper-text {
+    font-size: 13px;
+    color: var(--nomad-text-secondary);
+}
+:root .pf-c-form__helper-text.pf-m-error,
 :root .kc-feedback-text,
 :root #input-error,
 :root [id^="input-error"] {
@@ -411,6 +447,11 @@
     color: var(--nomad-primary);
     background-color: var(--nomad-primary-hover);
     border-color: var(--nomad-primary);
+}
+:root .pf-c-button.kcButtonDefaultClass:active,
+:root .pf-c-button.pf-m-secondary:active,
+:root .login-pf-page .btn-default:active {
+    background-color: var(--nomad-primary-selected);
 }
 
 /* PatternFly draws button borders with ::after; we use real borders */
@@ -507,14 +548,15 @@
 /* ------------------------------------------------------------------ */
 /* 7. Alerts                                                           */
 /* ------------------------------------------------------------------ */
+/* tinted background + coloured top border, as in the account console */
 :root .pf-c-alert {
     --pf-c-alert--BoxShadow: none;
-    --pf-c-alert--BorderTopWidth: 0;
     padding: 12px 16px;
     margin-bottom: 16px;
     color: var(--nomad-info);
     background-color: var(--nomad-info-bg);
     border: none;
+    border-top: 2px solid currentColor;
     border-radius: var(--nomad-radius);
 }
 :root .pf-c-alert.pf-m-danger {
@@ -574,6 +616,15 @@
     color: var(--nomad-text-secondary);
 }
 
+/* Keycloak's login.css sets these to 11-12px (or rem, i.e. under 10px) */
+:root #kc-oauth ul li,
+:root .kc-recovery-codes-list li {
+    font-size: 16px;
+}
+:root .kc-recovery-codes-warning .pf-c-alert__description p {
+    font-size: 14px;
+}
+
 :root #kc-totp-secret-key {
     color: var(--nomad-text);
     background-color: var(--nomad-highlight);
@@ -585,8 +636,10 @@
 }
 :root #kc-locale ul {
     background-color: var(--nomad-paper);
-    border: 1px solid var(--nomad-divider);
+    border: none;
     border-radius: var(--nomad-radius);
+    box-shadow: var(--nomad-shadow-menu);
+    overflow: hidden;
 }
 :root #kc-locale ul li a {
     color: var(--nomad-text);
