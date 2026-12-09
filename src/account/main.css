@@ -98,6 +98,13 @@
     --pf-v5-global--FontFamily--redhat-updated--sans-serif: var(--nomad-font);
     --pf-v5-global--FontFamily--redhat-updated--heading--sans-serif: var(--nomad-font);
 
+    /* Titillium Web has a small x-height, so PatternFly's 12px / 14px steps
+       read about 1px smaller than in Red Hat Text. Raise the small steps so
+       nothing drops below 13px; body text stays at 16px as on nomad-lab.eu. */
+    --pf-v5-global--FontSize--xs: 13px;
+    --pf-v5-global--FontSize--sm: 15px;
+    --pf-v5-global--FontSize--md: 16px;
+
     --pf-v5-global--primary-color--100: var(--nomad-primary);
     --pf-v5-global--primary-color--200: var(--nomad-primary-dark);
     --pf-v5-global--active-color--100: var(--nomad-primary);
@@ -384,7 +391,7 @@
 :root .pf-v5-c-page__sidebar .pf-v5-c-nav__section-title {
     margin: 0;
     padding: 12px 20px 4px;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -537,7 +544,7 @@
     margin: 0;
 }
 :root .pf-v5-c-page__main > .pf-v5-c-page__main-section:not(:last-of-type) p {
-    font-size: 14px;
+    font-size: 15px;
     margin-top: 0;
 }
 
@@ -552,7 +559,7 @@
 }
 :root .pf-v5-c-title.pf-m-md,
 :root .pf-v5-c-content h4 {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 :root .pf-v5-c-content {
@@ -850,5 +857,5 @@
 
 :root .pf-v5-c-tooltip__content {
     --pf-v5-c-tooltip__content--BackgroundColor: var(--nomad-primary-dark);
-    font-size: 13px;
+    font-size: 14px;
 }
